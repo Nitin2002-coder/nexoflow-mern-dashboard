@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 225 64% 5%;
+    --foreground: 0 0% 95%;
+    --card: 222 47% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 188 86% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 221 39% 11%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 221 39% 11%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 217 91% 18%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 33% 17%;
+    --input: 221 39% 11%;
+    --ring: 188 86% 53%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 225 64% 5%;
+    --foreground: 0 0% 95%;
+    --card: 222 47% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 222 47% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 188 86% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 221 39% 11%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 221 39% 11%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 217 91% 18%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 33% 17%;
+    --input: 221 39% 11%;
+    --ring: 188 86% 53%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 18% 10%, rgba(34, 211, 238, 0.055), transparent 28%),
+      radial-gradient(circle at 82% 12%, rgba(59, 130, 246, 0.05), transparent 28%),
+      radial-gradient(circle at 48% 92%, rgba(139, 92, 246, 0.045), transparent 34%),
+      linear-gradient(135deg, #050816 0%, #0f172a 50%, #111827 100%);
+    background-size: 140% 140%;
+    animation: premiumGradient 18s ease-in-out infinite alternate;
+    color: hsl(var(--foreground));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 78%);
+  }
+}
+
+@keyframes rgbDrift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(2%, -1%, 0) scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes premiumGradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
